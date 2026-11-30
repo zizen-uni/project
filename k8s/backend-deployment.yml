@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: board-backend
+  namespace: board
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: board-backend
+  template:
+    metadata:
+      labels:
+        app: board-backend
+    spec:
+      containers:
+        - name: board-backend
+          image: zizen/board-backend:0.1
+          ports:
+            - containerPort: 8001
+          env:
+            - name: DB_HOST
+              value: "10.0.2.4"
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: board-db-secret
+                  key: DB_PASSWORD

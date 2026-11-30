@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: board-frontend
+  namespace: board
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: board-frontend
+  template:
+    metadata:
+      labels:
+        app: board-frontend
+    spec:
+      containers:
+        - name: board-frontend
+          image: zizen/board-frontend:0.1
+          ports:
+            - containerPort: 80
