@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: board-backend
-          image: zizen/board-backend:2f4c9bacfdd92c634c1217b3f626908551486422
+          image: zizen/board-backend:7bc48965a7f0de3aa3ec59b4e40acbe9edd66d98
           ports:
             - containerPort: 8001
           env:
