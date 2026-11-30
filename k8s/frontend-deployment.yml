@@ -15,6 +15,6 @@ spec:
     spec:
       containers:
         - name: board-frontend
-          image: zizen/board-frontend:0.1
+          image: zizen/board-frontend:2f4c9bacfdd92c634c1217b3f626908551486422
           ports:
             - containerPort: 80
